@@ -1,0 +1,296 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   PawGuard – Map Styles
+   Works alongside the existing style.css (import AFTER style.css)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ─── Map section wrapper ──────────────────────────────────────────── */
+.pg-map-section {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  padding: 2rem 0 2.5rem;
+}
+
+.pg-map-section .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.pg-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.pg-map-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pg-map-count {
+  font-size: 0.8rem;
+  color: #64748b;
+  background: #e2e8f0;
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-weight: 500;
+}
+
+/* ─── Filter bar ────────────────────────────────────────────────────── */
+.pg-map-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.pg-map-filter-btn {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: #475569;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.pg-map-filter-btn:hover {
+  border-color: #1a56db;
+  color: #1a56db;
+  background: #eff6ff;
+}
+
+.pg-map-filter-btn.active {
+  background: #1a56db;
+  color: #fff;
+  border-color: #1a56db;
+}
+
+.pg-near-me-btn {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid #1a56db;
+  background: #eff6ff;
+  color: #1a56db;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  margin-left: auto;
+}
+
+.pg-near-me-btn:hover {
+  background: #1a56db;
+  color: #fff;
+}
+
+.pg-near-me-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Map wrapper + canvas ──────────────────────────────────────────── */
+.pg-map-wrapper {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  border: 1px solid #e2e8f0;
+}
+
+.pg-map-canvas {
+  width: 100%;
+  height: 480px;
+}
+
+@media (max-width: 640px) {
+  .pg-map-canvas { height: 340px; }
+}
+
+/* ─── Loading overlay ───────────────────────────────────────────────── */
+.pg-map-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  gap: 0.6rem;
+}
+
+.pg-map-overlay .pg-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e2e8f0;
+  border-top-color: #1a56db;
+  border-radius: 50%;
+  animation: pg-spin 0.8s linear infinite;
+}
+
+.pg-map-overlay p {
+  font-size: 0.9rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+@keyframes pg-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Animated pulse user marker ────────────────────────────────────── */
+.pg-pulse-dot {
+  width: 14px;
+  height: 14px;
+  background: #1a56db;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  box-shadow: 0 0 0 0 rgba(26,86,219,0.5);
+  animation: pg-pulse 1.8s ease-out infinite;
+}
+
+.pg-pulse-ring {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(26,86,219,0.5);
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: pg-pulse-ring 1.8s ease-out infinite;
+}
+
+@keyframes pg-pulse {
+  0%  { box-shadow: 0 0 0 0 rgba(26,86,219,0.5); }
+  70% { box-shadow: 0 0 0 12px rgba(26,86,219,0); }
+  100%{ box-shadow: 0 0 0 0 rgba(26,86,219,0); }
+}
+
+@keyframes pg-pulse-ring {
+  0%  { transform: scale(1);   opacity: 1; }
+  80% { transform: scale(2.2); opacity: 0; }
+  100%{ transform: scale(2.2); opacity: 0; }
+}
+
+/* ─── Marker cluster bubble ─────────────────────────────────────────── */
+.pg-cluster {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #1a56db, #3b82f6);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(26,86,219,0.35);
+}
+
+.pg-cluster span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* ─── Popup card ─────────────────────────────────────────────────────── */
+.pg-popup {
+  font-family: inherit;
+  min-width: 220px;
+  max-width: 280px;
+}
+
+.pg-popup h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0.4rem 0 0.5rem;
+  line-height: 1.3;
+}
+
+.pg-popup-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.1rem;
+}
+
+.badge-blue   { background: #dbeafe; color: #1d4ed8; }
+.badge-green  { background: #d1fae5; color: #065f46; }
+.badge-amber  { background: #fef3c7; color: #92400e; }
+.badge-red    { background: #fee2e2; color: #991b1b; }
+.badge-purple { background: #ede9fe; color: #5b21b6; }
+
+.pg-popup-dist {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1a56db;
+  margin-bottom: 0.35rem;
+}
+
+.pg-popup-row {
+  font-size: 0.82rem;
+  color: #475569;
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+.pg-popup-desc {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 0.4rem;
+  line-height: 1.45;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 0.4rem;
+}
+
+.pg-popup-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.pg-popup-btn {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.15s;
+  cursor: pointer;
+}
+
+.pg-popup-btn:hover { opacity: 0.82; }
+
+.pg-btn-maps {
+  background: #1a56db;
+  color: #fff;
+}
+
+.pg-btn-call {
+  background: #065f46;
+  color: #fff;
+}
+
+/* ─── Leaflet attribution tweak ─────────────────────────────────────── */
+.leaflet-control-attribution {
+  font-size: 0.65rem !important;
+}

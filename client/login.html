@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login – PawGuard</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      body {
+        background: linear-gradient(
+          135deg,
+          #1a2a1a 0%,
+          #2d4a2d 40%,
+          #1e3a2e 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .auth-wrap {
+        width: 100%;
+        max-width: 460px;
+        padding: 24px;
+      }
+      .auth-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 48px 40px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+      .auth-logo {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+      .auth-logo .logo-icon {
+        font-size: 52px;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .auth-logo h1 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #1a2a1a;
+        margin: 0;
+      }
+      .auth-logo h1 span {
+        color: #2d6a2d;
+      }
+      .auth-logo p {
+        color: #666;
+        font-size: 0.9rem;
+        margin: 6px 0 0;
+      }
+      .auth-tabs {
+        display: flex;
+        background: #f3f4f6;
+        border-radius: 10px;
+        padding: 4px;
+        margin-bottom: 28px;
+        gap: 4px;
+      }
+      .auth-tab {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        background: transparent;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: #666;
+      }
+      .auth-tab.active {
+        background: #fff;
+        color: #2d6a2d;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .auth-form {
+        display: none;
+      }
+      .auth-form.active {
+        display: block;
+      }
+      .form-group {
+        margin-bottom: 18px;
+      }
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: #374151;
+        margin-bottom: 6px;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        transition: border-color 0.2s;
+        box-sizing: border-box;
+        outline: none;
+      }
+      .form-group input:focus {
+        border-color: #2d6a2d;
+      }
+      .btn-auth {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #2d6a2d, #4a9a4a);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        margin-top: 4px;
+      }
+      .btn-auth:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 15px rgba(45, 106, 45, 0.4);
+      }
+      .btn-auth:active {
+        transform: translateY(0);
+      }
+      .auth-msg {
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        margin-bottom: 16px;
+        display: none;
+      }
+      .auth-msg.error {
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid #fecaca;
+      }
+      .auth-msg.success {
+        background: #f0fdf4;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+      }
+      .auth-footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.85rem;
+        color: #6b7280;
+      }
+      .emergency-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #dc2626;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      .emergency-link:hover {
+        text-decoration: underline;
+      }
+      .input-icon-wrap {
+        position: relative;
+      }
+      .input-icon-wrap .icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1rem;
+      }
+      .input-icon-wrap input {
+        padding-left: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <span class="logo-icon">🐾</span>
+          <h1>Paw<span>Guard</span></h1>
+          <p>Animal Emergency Response & Care Services</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button
+            class="auth-tab active"
+            id="tabLogin"
+            onclick="switchTab('login')"
+          >
+            Sign In
+          </button>
+          <button
+            class="auth-tab"
+            id="tabRegister"
+            onclick="switchTab('register')"
+          >
+            Register
+          </button>
+        </div>
+
+        <div id="authMsg" class="auth-msg"></div>
+
+        <!-- Login Form -->
+        <div class="auth-form active" id="loginForm">
+          <div class="form-group">
+            <label>Username</label>
+            <div class="input-icon-wrap">
+              <span class="icon">👤</span>
+              <input
+                type="text"
+                id="loginUsername"
+                placeholder="Enter your username"
+                autocomplete="username"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-icon-wrap">
+              <span class="icon">🔒</span>
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+            </div>
+          </div>
+          <button class="btn-auth" id="loginBtn" onclick="handleLogin()">
+            🐾 Sign In to PawGuard
+          </button>
+          <div class="auth-footer">
+            Don't have an account?
+            <a
+              href="#"
+              onclick="switchTab('register')"
+              style="color: #2d6a2d; font-weight: 600"
+              >Register here</a
+            >
+          </div>
+        </div>
+
+        <!-- Register Form -->
+        <div class="auth-form" id="registerForm">
+          <div class="form-group">
+            <label>Username</label>
+            <div class="input-icon-wrap">
+              <span class="icon">👤</span>
+              <input
+                type="text"
+                id="regUsername"
+                placeholder="Choose a username (3–20 chars)"
+                autocomplete="username"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <div class="input-icon-wrap">
+              <span class="icon">📧</span>
+              <input
+                type="email"
+                id="regEmail"
+                placeholder="your@email.com"
+                autocomplete="email"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-icon-wrap">
+              <span class="icon">🔒</span>
+              <input
+                type="password"
+                id="regPassword"
+                placeholder="At least 6 characters"
+                autocomplete="new-password"
+              />
+            </div>
+          </div>
+          <button class="btn-auth" id="registerBtn" onclick="handleRegister()">
+            🐾 Create Account
+          </button>
+          <div class="auth-footer">
+            Already registered?
+            <a
+              href="#"
+              onclick="switchTab('login')"
+              style="color: #2d6a2d; font-weight: 600"
+              >Sign in here</a
+            >
+          </div>
+        </div>
+
+        <a href="emergency.html" class="emergency-link"
+          >🚨 Emergency? Access without login →</a
+        >
+      </div>
+    </div>
+
+    <script>
+      const API = "http://localhost:5000/api";
+
+      function switchTab(tab) {
+        document
+          .getElementById("loginForm")
+          .classList.toggle("active", tab === "login");
+        document
+          .getElementById("registerForm")
+          .classList.toggle("active", tab === "register");
+        document
+          .getElementById("tabLogin")
+          .classList.toggle("active", tab === "login");
+        document
+          .getElementById("tabRegister")
+          .classList.toggle("active", tab === "register");
+        hideMsg();
+      }
+
+      function showMsg(msg, type) {
+        const el = document.getElementById("authMsg");
+        el.textContent = msg;
+        el.className = "auth-msg " + type;
+        el.style.display = "block";
+      }
+
+      function hideMsg() {
+        const el = document.getElementById("authMsg");
+        el.style.display = "none";
+      }
+
+      function setLoading(btnId, loading, text) {
+        const btn = document.getElementById(btnId);
+        btn.disabled = loading;
+        btn.textContent = loading ? "⏳ Please wait…" : text;
+      }
+
+      async function handleLogin() {
+        const username = document.getElementById("loginUsername").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        if (!username || !password) {
+          showMsg("Please fill in all fields.", "error");
+          return;
+        }
+        setLoading("loginBtn", true, "");
+        try {
+          const res = await fetch(`${API}/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ username, password }),
+          });
+          const data = await res.json();
+          if (data.success) {
+            showMsg("✅ Login successful! Redirecting…", "success");
+            setTimeout(() => {
+              window.location.href = "index.html";
+            }, 800);
+          } else {
+            showMsg(data.message || "Login failed.", "error");
+            setLoading("loginBtn", false, "🐾 Sign In to PawGuard");
+          }
+        } catch {
+          showMsg("Server error. Please try again.", "error");
+          setLoading("loginBtn", false, "🐾 Sign In to PawGuard");
+        }
+      }
+
+      async function handleRegister() {
+        const username = document.getElementById("regUsername").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const password = document.getElementById("regPassword").value;
+        if (!username || !email || !password) {
+          showMsg("All fields are required.", "error");
+          return;
+        }
+        if (password.length < 6) {
+          showMsg("Password must be at least 6 characters.", "error");
+          return;
+        }
+        setLoading("registerBtn", true, "");
+        try {
+          const res = await fetch(`${API}/auth/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ username, email, password }),
+          });
+          const data = await res.json();
+          if (data.success) {
+            showMsg("✅ Account created! Redirecting…", "success");
+            setTimeout(() => {
+              window.location.href = "/";
+            }, 800);
+          } else {
+            showMsg(data.message || "Registration failed.", "error");
+            setLoading("registerBtn", false, "🐾 Create Account");
+          }
+        } catch {
+          showMsg("Server error. Please try again.", "error");
+          setLoading("registerBtn", false, "🐾 Create Account");
+        }
+      }
+
+      // Allow Enter key on inputs
+      document.addEventListener("DOMContentLoaded", () => {
+        ["loginUsername", "loginPassword"].forEach((id) => {
+          document.getElementById(id).addEventListener("keydown", (e) => {
+            if (e.key === "Enter") handleLogin();
+          });
+        });
+        ["regUsername", "regEmail", "regPassword"].forEach((id) => {
+          document.getElementById(id).addEventListener("keydown", (e) => {
+            if (e.key === "Enter") handleRegister();
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
